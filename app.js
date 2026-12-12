@@ -1,23 +1,35 @@
 const $=s=>document.querySelector(s)
+const btn=(act,label,cls='')=>'<button class="'+cls+'" data-do="'+act+'">'+label+'</button>'
 const items=[
  ['The Puffer',98,'Black / Volt','A high collar, quilted body and a flash of lime at the neck. Cut short through the back for that signature Frenchie shape.','#c1ff25'],
  ['The Hoodie',64,'Bone / Hot Pink','A roomy hood, dropped shoulders and a soft bone finish with a hit of pink at the chest.','#ff53bd'],
- ['The Track Jacket',78,'Black / Electric Blue','Blue racing stripes follow the sleeves of this zip-up shell. A stand collar frames those bat ears.','#46bfff']]
+ ['The Track Jacket',78,'Black / Electric Blue','Blue racing stripes follow the sleeves of this zip-up shell. A stand collar frames those bat ears.','#46bfff'],
+ ['The Studio Tee',42,'Black / White','William’s signature tee. Three white stripes follow each sleeve, with a small FRBD mark on the chest.','#c1ff25'],
+ ['The Melrose Hoodie',68,'Hot Pink','A roomy hood and ribbed cuffs in saturated pink, finished with raised black lettering.','#ff53bd'],
+ ['The Varsity',92,'Black / Ivory','Contrast sleeves, striped ribbing and an oversized varsity F on the chest.','#c1ff25'],
+ ['The Rib Knit',58,'Cobalt','A soft roll neck and chunky ribs in deep electric blue. Short cuffs leave the paws free.','#46bfff'],
+ ['The Rain Shell',84,'Acid Lime','Glossy lime with a black zip and gathered cuffs. The hood folds back behind the ears.','#c1ff25'],
+ ['The 01 Jersey',38,'White / Black','A sleeveless mesh jersey with black binding and a bold 01 for the first FRBD drop.','#46bfff']]
+const categories=['Outerwear','Layers','Outerwear','Tops','Layers','Outerwear','Layers','Outerwear','Tops']
+const scenes=[['Downtown',3],['Melrose',4],['Venice Beach',0],['Courtside',5],['Malibu',1],['Sixth Street',2],['Silver Lake',6],['After the rain',7],['Venice',8],['Rodeo Drive',4],['Pasadena',3]]
+const locationPhoto=i=>i<4?'la'+i+'.webp':'city'+(i-3)+'.jpg'
+const street=i=>'<img class="street" src="'+locationPhoto(i)+'" loading="lazy" alt="William wearing '+items[scenes[i][1]][0]+' — '+scenes[i][0]+'">'
+$('.strip').innerHTML=scenes.map(([place,n],i)=>btn('scene'+i,street(i)+'<span class="line">'+place+'<i>↗</i></span><small>'+items[n][0]+'</small>')).join('')
+$('.filters').innerHTML=['All','Tops','Layers','Outerwear'].map((name,i)=>'<button data-do="filter" aria-pressed="'+(!i)+'">'+name+'</button>').join('')
 let index=0, bag={}
 try{bag=JSON.parse(localStorage.frbd||'{}')}catch{}
 const modal=$('dialog'), article=$('article'), hero=$('.portrait'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const pic=i=>'<img src="'+i+'.webp" alt="'+items[i][0]+' in '+items[i][2]+'">'
-const btn=(act,label,cls='')=>'<button class="'+cls+'" data-do="'+act+'">'+label+'</button>'
 const nav='<nav>'+$('header nav').innerHTML+'</nav>'
 $('footer nav').innerHTML=$('header nav').innerHTML
 $('.ticker div').innerHTML='<span><em>★</em> FRENCH BULLDOG STREETWEAR <em>★</em> LIMITED DROPS <em>★</em> JACKETS / HOODIES / PUFFERS <em>★</em> BUILT FOR FRENCHIES</span>'.repeat(4)
 $('.grid').innerHTML=items.map(([name,price],i)=>btn('product'+i,'<span class="frame">'+pic(i)+'</span><span class="line">'+name+'<i>↗</i></span>$'+price+'.00','card')).join('')
 function change(delta){
- index=(index+delta+3)%3
+ index=(index+delta+items.length)%items.length
  hero.src=index?index+'.webp':'william.webp'
  hero.alt=items[index][0]+' — '+items[index][2]
  $('.stage').classList.toggle('alt',!!index);$('#top').classList.toggle('other',!!index);queue()
- $('#position').textContent='0'+(index+1)+' / 03'
+ $('#position').textContent='0'+(index+1)+' / 09'
  $('#feature').textContent=items[index][0]+' ↗'
  document.documentElement.style.setProperty('--accent',items[index][4])
  if(!reduce.matches)hero.animate([{opacity:.2},{opacity:1}],{duration:420})
@@ -28,7 +40,7 @@ function openPanel(html){
  modal.scrollTop=0
 }
 function product(i){
- openPanel(pic(i)+'<div class="line"><strong>'+items[i][0]+'</strong>$'+items[i][1]+'</div><small>'+items[i][2]+'</small><p>'+items[i][3]+'</p>'+btn('fit'+i,'Fit Guide ↗')+'<div class="sizes">'+['S','M','L','XL'].map(s=>btn('size',s)).join('')+'</div><div role="status"></div>'+btn('add'+i,'Add to bag ↗','cta'))
+ let scene=scenes.findIndex(row=>row[1]===Number(i));openPanel(pic(i)+(scene<0?'':btn('scene'+scene,'See it in L.A. ↗','see'))+'<div class="line"><strong>'+items[i][0]+'</strong>$'+items[i][1]+'</div><small>'+items[i][2]+'</small><p>'+items[i][3]+'</p>'+btn('fit'+i,'Fit Guide ↗')+'<div class="sizes">'+['S','M','L','XL'].map(s=>btn('size',s)).join('')+'</div><div role="status"></div>'+btn('add'+i,'Add to bag ↗','cta'))
 }
 function update(){
  $('#count').textContent=Object.values(bag).reduce((a,b)=>a+b,0)
@@ -46,7 +58,7 @@ function showBag(){
 }
 let look=0
 function book(){
- openPanel('<h2>Lookbook</h2>'+pic(look)+'<div class="line">'+btn('back','← Previous')+'0'+(look+1)+' / 03'+btn('forward','Next →')+'</div>'+btn('product'+look,items[look][0]+' ↗','cta'))
+ const [place,n]=scenes[look];openPanel('<h2>'+place+'</h2>'+street(look)+'<div class="line">'+btn('back','← Previous')+String(look+1).padStart(2,'0')+' / 11'+btn('forward','Next →')+'</div>'+btn('product'+n,items[n][0]+' ↗','cta'))
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('a')||e.target===modal)return modal.close()
@@ -58,8 +70,18 @@ document.addEventListener('click',e=>{
  if(a==='prev'||a==='next')change(a==='next'?1:-1)
  if(a==='feature')product(index)
  if(a.startsWith('product'))product(i)
- if(a==='book'){look=index;book()}
- if(a==='back'||a==='forward'){look=(look+(a==='back'?2:1))%3;book()}
+ if(a==='book'){look=0;book()}
+ if(a.startsWith('scene')){look=Number(a.slice(5));book()}
+ if(a==='filter'){
+  document.querySelectorAll('.filters button').forEach(f=>f.setAttribute('aria-pressed',String(b===f)))
+  cards.forEach((c,j)=>c.hidden=b.textContent!=='All'&&b.textContent!==categories[j]);queue()
+ }
+ if(a==='earlier'||a==='later'){
+  const strip=$('.strip'),step=strip.children[1].offsetLeft-strip.children[0].offsetLeft
+  const limit=strip.scrollWidth-strip.clientWidth
+  strip.scrollTo({left:a==='later'?(strip.scrollLeft>=limit-2?0:strip.scrollLeft+step):(strip.scrollLeft<2?limit:strip.scrollLeft-step),behavior:reduce.matches?'instant':'smooth'})
+ }
+ if(a==='back'||a==='forward'){look=(look+(a==='back'?10:1))%11;book()}
  if(a.startsWith('fit'))openPanel('<h2>Fit Guide</h2><p>Measure your Frenchie standing up with a soft tape. Keep the tape flat against the coat.</p><p><b>Chest</b><br>Wrap around the widest part of the rib cage, just behind the front legs.</p><p><b>Neck</b><br>Measure around the base of the neck where the collar sits.</p><p><b>Back</b><br>Measure from the base of the neck to the start of the tail.</p><p>Preview sizing by chest circumference</p>'+['S • 18–20 in','M • 20–22 in','L • 22–24 in','XL • 24–26 in'].join('<br>')+'<p>At a shared measurement, choose the larger size. Final garment measurements are pending.</p>'+(a.length>3?btn('product'+i,'← Back to item'):'')) 
  if(a==='size'){$('.selected')?.classList.remove('selected');b.classList.add('selected');$('[role=status]').textContent=''}
  if(a.startsWith('add')){
@@ -88,7 +110,7 @@ function draw(){
  cards.forEach((c,i)=>{
  let top=c.offsetTop+$('.grid').getBoundingClientRect().top
  let t=Math.max(0,Math.min(1,(top/innerHeight-.53)*2))
- c.style.transform='translateY('+t*(38+i*24)+'px) rotateX('+t*16+'deg) rotateY('+t*(i-1)*12+'deg)'
+ c.style.transform='translateY('+t*(38+i%3*24)+'px) rotateX('+t*16+'deg) rotateY('+t*(i%3-1)*12+'deg)'
  })
  if(Math.abs(x-tx)+Math.abs(y-ty)>.002)queue()
 }

@@ -3,7 +3,7 @@
 <title>FRBD™ — French Bulldog Streetwear</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
 <body>
 <header><a class="logo" href="#top"><img src="icon.svg" alt="">FRBD<sup>TM</sup></a>
-<nav><a href="#shop">Shop</a><button data-do="book">Lookbook</button><button data-do="fit">Fit Guide</button><a href="#story">Our Story</a></nav>
+<nav><a href="#shop">Shop</a><a href="#studio">William 360°</a><a href="#looks">Lookbook</a><button data-do="fit">Fit Guide</button><a href="#story">Our Story</a></nav>
 <button class="bag" data-do="bag"><svg width="23" height="26" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8H20L22 24H2ZM8 11V6a4 4 0 0 1 8 0v5"/></svg> Bag (<span id="count">0</span>)</button><button class="menu" data-do="menu" aria-label="Menu">☰</button></header>
 <main><section id="top">
 <div class="scene" aria-hidden="true"><div class="wall">WILLIAM</div><canvas id="rear"></canvas></div>
@@ -12,14 +12,19 @@
 <div class="copy"><h1><svg viewBox="0 0 500 186" role="img" aria-label="FRBD™"><text x="-10" y="183" font-size="256" letter-spacing="-17" textLength="464" lengthAdjust="spacingAndGlyphs">FRBD</text><text x="451" y="30" font-size="32" letter-spacing="-2">TM</text></svg></h1>
 <p>French Bulldog Streetwear</p>
 <a class="cta" href="#shop">Shop the drop <i>↗</i></a></div>
-<div class="controls"><b id="position">01 / 03</b><button data-do="prev" aria-label="Previous look">←</button><button data-do="next" aria-label="Next look">→</button></div>
+<div class="controls"><b id="position">01 / 09</b><button data-do="prev" aria-label="Previous look">←</button><button data-do="next" aria-label="Next look">→</button></div>
 <button id="feature" data-do="feature" aria-live="polite">The Puffer ↗</button></section>
 <div class="ticker" aria-hidden="true"><div></div></div>
-<section id="shop"><h2>The Drop</h2><div class="grid"></div></section><section id="story"><div class="editorial"><img src="founders.webp" alt="Sterling Williams and his French bulldog William in matching tracksuits" loading="lazy"></div>
+<section id="shop"><h2>The Drop</h2><div class="filters" aria-label="Filter collection"></div><div class="grid"></div></section>
+<section id="studio">
+<div class="intro"><small>FRBD™ &nbsp; / &nbsp; 360° STUDIO</small><h2>William <br>in motion.</h2><p>Drag to turn. Zoom in for a closer look.</p><div class="palette"></div><button data-do="product3" class="cta">Shop the look <i>↗</i></button></div>
+<div class="turn"><canvas id="model" tabindex="0" aria-label="William in 3D. Use the left and right arrow keys to turn, plus and minus to zoom, and space to pause."></canvas>
+<div class="toolbar"><button id="spin">Pause</button><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="reset">Reset</button><output id="angle">0°</output></div></div></section>
+<section id="looks"><div class="lookhead"><h2>Out in L.A.</h2><div class="move"><button aria-label="Previous scene" data-do="earlier">←</button><button aria-label="Next scene" data-do="later">→</button></div></div><div class="strip"></div></section><section id="story"><div class="editorial"><img src="founders.webp" alt="Sterling Williams and his French bulldog William in matching tracksuits" loading="lazy"></div>
 <div class="bio"><small>FRBD™ &nbsp; / &nbsp; LOS ANGELES</small><h2>Sterling<br>&amp; William<span>.</span></h2>
 <p>Sterling Williams founded FRBD™ for his French bulldog, William. One likes black tracksuits. The other has four paws and a wardrobe to match.</p>
 <p>William sets the proportions for the collection. Room across the chest, a shorter cut down the back and a collar that leaves those ears in charge.</p>
 <button class="cta" data-do="book">View lookbook <i>↗</i></button></div></section></main>
 <footer><a class="logo" href="#top"><img src="icon.svg" alt="">FRBD<sup>TM</sup></a><nav></nav><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="FRBD"><button class="close" data-do="close" aria-label="Close">×</button><article></article></dialog>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="mesh.js"></script><script src="studio.js"></script></body></html>
